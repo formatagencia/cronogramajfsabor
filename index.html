@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Comunicação — JF Sabor 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FBF9F6;
+    --panel: #FFFFFF;
+    --ink: #22201D;
+    --ink-soft: #6B655C;
+    --line: #E9E3DA;
+
+    --vermelho: #D6402E;
+    --vermelho-soft: #FBE7E3;
+    --amarelo: #F0A93B;
+    --amarelo-soft: #FCF0DC;
+    --laranja: #E8752C;
+    --laranja-soft: #FBE7D6;
+    --verde: #3E8E5A;
+    --verde-soft: #E2F0E4;
+
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(34,32,29,0.04), 0 8px 24px -12px rgba(34,32,29,0.10);
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --maxw: 1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img,svg{display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  a{color:inherit;}
+
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px; border-radius:6px;}
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- top utility bar ---------- */
+  .utility-bar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,249,246,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .utility-inner{
+    max-width:var(--maxw); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand-mark{
+    font-family:var(--font-display); font-weight:800; font-size:14px;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--ink);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand-mark .dot{width:8px; height:8px; border-radius:50%; background:var(--vermelho);}
+  /* ---------- header ---------- */
+  header.hero{padding:72px 0 48px;}
+  .eyebrow{
+    font-family:var(--font-display); font-weight:700; font-size:12.5px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--laranja);
+    margin:0 0 18px;
+  }
+  h1.title{
+    font-family:var(--font-display); font-weight:800;
+    font-size:clamp(32px, 4.6vw, 54px); line-height:1.06; letter-spacing:-.02em;
+    margin:0 0 20px; max-width:16ch;
+  }
+  .subtitle{
+    font-size:clamp(15px, 1.6vw, 18px); color:var(--ink-soft);
+    max-width:52ch; margin:0 0 28px; font-weight:500;
+  }
+  .theme-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--line); border-radius:100px;
+    padding:8px 16px 8px 8px; font-size:13.5px; font-weight:600;
+    box-shadow:var(--shadow); margin-bottom:44px;
+  }
+  .theme-chip .swatch{
+    width:24px; height:24px; border-radius:50%;
+    background:conic-gradient(from 200deg, var(--vermelho), var(--laranja), var(--amarelo), var(--verde), var(--vermelho));
+  }
+
+  .indicators{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow);
+  }
+  .indicator{
+    background:var(--panel); padding:22px 20px; text-align:left;
+  }
+  .indicator .num{
+    font-family:var(--font-display); font-weight:800;
+    font-size:clamp(22px, 2.6vw, 30px); letter-spacing:-.01em; display:block;
+  }
+  .indicator .label{font-size:12.5px; color:var(--ink-soft); font-weight:600; margin-top:4px; display:block;}
+  @media (max-width:760px){.indicators{grid-template-columns:repeat(2,1fr);}}
+
+  section{padding:56px 0;}
+  .section-head{margin-bottom:32px; max-width:60ch;}
+  .section-kicker{
+    font-family:var(--font-display); font-weight:700; font-size:12px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 10px;
+  }
+  h2.section-title{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(24px, 2.6vw, 32px); margin:0 0 10px;
+  }
+  .section-desc{color:var(--ink-soft); font-size:15px; margin:0;}
+
+  /* ---------- etapas overview ---------- */
+  .etapas-grid{
+    display:grid; grid-template-columns:repeat(6, 1fr); gap:12px;
+  }
+  @media (max-width:980px){.etapas-grid{grid-template-columns:repeat(3, 1fr);}}
+  @media (max-width:560px){.etapas-grid{grid-template-columns:1fr 1fr;}}
+
+  .etapa-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 16px; cursor:pointer; text-align:left; font-family:inherit;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .etapa-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:var(--accent, var(--laranja));
+  }
+  .etapa-card:hover{transform:translateY(-3px); box-shadow:0 14px 28px -14px rgba(34,32,29,0.22);}
+  .etapa-card.active{border-color:var(--accent, var(--laranja)); box-shadow:0 0 0 2px var(--accent, var(--laranja)) inset, var(--shadow);}
+  .etapa-card .etapa-index{
+    font-family:var(--font-display); font-weight:800; font-size:12px;
+    color:var(--accent, var(--laranja)); margin-bottom:10px; letter-spacing:.04em;
+  }
+  .etapa-card .etapa-name{
+    font-family:var(--font-display); font-weight:700; font-size:14.5px;
+    line-height:1.25; margin-bottom:8px;
+  }
+  .etapa-card .etapa-period{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-bottom:10px;}
+  .etapa-card .etapa-goal{font-size:12px; color:var(--ink-soft); line-height:1.45;}
+
+  .reset-row{display:flex; justify-content:flex-start; margin-top:18px;}
+  .filter-status{
+    display:none; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft);
+    font-weight:600; margin-top:18px;
+  }
+  .filter-status.show{display:flex;}
+  .filter-status button{
+    background:none; border:none; text-decoration:underline; cursor:pointer;
+    font-weight:700; color:var(--ink); font-size:13px; font-family:inherit;
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative; margin-top:8px;}
+  .timeline-spine{
+    position:absolute; left:50%; top:0; bottom:0; width:2px;
+    background:linear-gradient(180deg, var(--laranja), var(--amarelo) 30%, var(--vermelho) 48%, var(--verde) 68%, var(--laranja) 84%, var(--vermelho));
+    transform:translateX(-50%); opacity:.35;
+  }
+  @media (max-width:860px){
+    .timeline-spine{left:20px;}
+  }
+
+  .week-row{
+    position:relative; display:grid; grid-template-columns:1fr 60px 1fr;
+    align-items:start; margin-bottom:6px;
+    transition:opacity .35s ease, max-height .35s ease;
+  }
+  .week-row.hidden-by-filter{opacity:.18; filter:grayscale(0.6);}
+  @media (max-width:860px){
+    .week-row{grid-template-columns:52px 1fr; margin-bottom:0;}
+  }
+
+  .week-node{
+    grid-column:2; justify-self:center; margin-top:34px;
+    display:flex; flex-direction:column; align-items:center; gap:6px; z-index:2;
+  }
+  @media (max-width:860px){
+    .week-node{grid-column:1; margin-top:30px; align-self:start;}
+  }
+  .week-node .dot{
+    width:14px; height:14px; border-radius:50%; background:var(--panel);
+    border:3px solid var(--accent, var(--laranja));
+  }
+  .week-node .wk-label{
+    font-family:var(--font-display); font-weight:800; font-size:11px;
+    color:var(--ink-soft); letter-spacing:.05em; white-space:nowrap;
+  }
+
+  .week-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 26px 24px; box-shadow:var(--shadow); margin:14px 0;
+    position:relative; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .week-card:hover{transform:translateY(-2px); box-shadow:0 16px 32px -16px rgba(34,32,29,0.2);}
+  .week-row:nth-child(odd) .week-card{grid-column:1;}
+  .week-row:nth-child(even) .week-card{grid-column:3;}
+  @media (max-width:860px){
+    .week-row:nth-child(odd) .week-card,
+    .week-row:nth-child(even) .week-card{grid-column:2; margin:10px 0 26px;}
+  }
+
+  .week-card .accent-bar{
+    position:absolute; top:22px; bottom:22px; width:3px; border-radius:3px;
+    background:var(--accent, var(--laranja));
+  }
+  .week-row:nth-child(odd) .week-card .accent-bar{right:0;}
+  .week-row:nth-child(even) .week-card .accent-bar{left:0;}
+  @media (max-width:860px){
+    .week-card .accent-bar{left:0; right:auto;}
+  }
+
+  .week-card .wk-date{font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-bottom:8px;}
+  .week-card .wk-etapa-tag{
+    display:inline-block; font-family:var(--font-display); font-weight:700;
+    font-size:11px; letter-spacing:.03em; padding:4px 10px; border-radius:100px;
+    background:var(--accent-soft, var(--laranja-soft)); color:var(--accent, var(--laranja));
+    margin-bottom:12px;
+  }
+  .week-card .wk-direcionamento{font-size:14.5px; line-height:1.55; color:var(--ink); margin:0;}
+  .week-card .wk-highlight{
+    margin-top:14px; padding:11px 14px; border-radius:12px;
+    background:var(--vermelho-soft); color:var(--vermelho);
+    font-family:var(--font-display); font-weight:700; font-size:13px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .week-card .wk-highlight svg{width:15px; height:15px; flex:none;}
+
+  /* ---------- continuous actions band ---------- */
+  .continuous-section{
+    background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:60px 0;
+  }
+  .continuous-intro{max-width:62ch; margin-bottom:36px;}
+  .continuous-track{position:relative; padding-top:8px;}
+  .continuous-line{
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background-image:linear-gradient(90deg, var(--ink-soft) 0, var(--ink-soft) 8px, transparent 8px, transparent 16px);
+    background-size:16px 2px; opacity:.4;
+  }
+  .continuous-cards{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:30px;
+  }
+  @media (max-width:860px){.continuous-cards{grid-template-columns:1fr;}}
+  .continuous-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px 22px;
+    background:var(--bg); position:relative;
+  }
+  .continuous-card .c-icon{
+    width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    margin-bottom:16px;
+  }
+  .continuous-card .c-icon svg{width:19px; height:19px;}
+  .continuous-card:nth-child(1) .c-icon{background:var(--amarelo-soft); color:var(--amarelo);}
+  .continuous-card:nth-child(2) .c-icon{background:var(--verde-soft); color:var(--verde);}
+  .continuous-card:nth-child(3) .c-icon{background:var(--vermelho-soft); color:var(--vermelho);}
+  .continuous-card h3{
+    font-family:var(--font-display); font-weight:700; font-size:15px; margin:0 0 10px;
+    letter-spacing:-.005em;
+  }
+  .continuous-card p{font-size:13.5px; color:var(--ink-soft); margin:0; line-height:1.55;}
+
+  /* ---------- observation ---------- */
+  .observation{
+    border:1.5px dashed var(--line); border-radius:var(--radius);
+    padding:32px 30px; background:var(--panel);
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .observation .o-icon{
+    width:40px; height:40px; border-radius:50%; background:var(--laranja-soft); color:var(--laranja);
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .observation .o-icon svg{width:19px; height:19px;}
+  .observation p{margin:0 0 8px; font-size:15px; line-height:1.6;}
+  .observation p.small{font-size:13px; color:var(--ink-soft); margin:0;}
+
+  footer{padding:40px 0 60px; text-align:center;}
+  footer p{font-size:12.5px; color:var(--ink-soft); margin:0;}
+
+  /* ---------- print ---------- */
+  @media print{
+    .utility-bar, .reset-row, .filter-status, .btn{display:none !important;}
+    body{background:#fff;}
+    .reveal{opacity:1 !important; transform:none !important;}
+    .week-card, .etapa-card, .continuous-card, .observation, .indicator{box-shadow:none !important; break-inside:avoid;}
+    section{padding:28px 0;}
+    .timeline-spine{opacity:.5;}
+    a[href]:after{content:"";}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="utility-inner">
+    <div class="brand-mark"><span class="dot"></span> JF Sabor 2026 — Planejamento</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow reveal">Cronograma de comunicação</p>
+    <h1 class="title reveal">Cronograma de Comunicação — JF Sabor 2026</h1>
+    <p class="subtitle reveal">Planejamento macro da campanha · De 17 de agosto a 1º de novembro</p>
+
+    <div class="theme-chip reveal">
+      <span class="swatch" aria-hidden="true"></span>
+      Tema da edição: <strong>Liberdade</strong>
+    </div>
+
+    <div class="indicators reveal">
+      <div class="indicator">
+        <span class="num">11</span>
+        <span class="label">Semanas de campanha</span>
+      </div>
+      <div class="indicator">
+        <span class="num">6</span>
+        <span class="label">Etapas estratégicas</span>
+      </div>
+      <div class="indicator">
+        <span class="num">55</span>
+        <span class="label">Casas participantes</span>
+      </div>
+      <div class="indicator">
+        <span class="num">18/09–1/11</span>
+        <span class="label">Período do festival</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="visao-geral">
+    <div class="section-head reveal">
+      <p class="section-kicker">Visão geral</p>
+      <h2 class="section-title">As seis etapas da campanha</h2>
+      <p class="section-desc">Toque em uma etapa para destacar as semanas correspondentes na linha do tempo.</p>
+    </div>
+
+    <div class="etapas-grid" id="etapasGrid">
+      <button class="etapa-card reveal" data-etapa="1" style="--accent:var(--laranja); --accent-soft:var(--laranja-soft);">
+        <div class="etapa-index">Etapa 01</div>
+        <div class="etapa-name">Antecipação</div>
+        <div class="etapa-period">Semana de 17 de agosto</div>
+        <div class="etapa-goal">Iniciar o aquecimento institucional do festival.</div>
+      </button>
+
+      <button class="etapa-card reveal" data-etapa="2" style="--accent:var(--amarelo); --accent-soft:var(--amarelo-soft);">
+        <div class="etapa-index">Etapa 02</div>
+        <div class="etapa-name">Apresentação</div>
+        <div class="etapa-period">24 de agosto a 6 de setembro</div>
+        <div class="etapa-goal">Apresentar categorias, casas participantes e pratos.</div>
+      </button>
+
+      <button class="etapa-card reveal" data-etapa="3" style="--accent:var(--vermelho); --accent-soft:var(--vermelho-soft);">
+        <div class="etapa-index">Etapa 03</div>
+        <div class="etapa-name">Contagem regressiva e abertura</div>
+        <div class="etapa-period">Semana de 13 de setembro</div>
+        <div class="etapa-goal">Aumentar a expectativa e comunicar o início do festival.</div>
+      </button>
+
+      <button class="etapa-card reveal" data-etapa="4" style="--accent:var(--verde); --accent-soft:var(--verde-soft);">
+        <div class="etapa-index">Etapa 04</div>
+        <div class="etapa-name">Apresentação dos pratos</div>
+        <div class="etapa-period">20 e 28 de setembro</div>
+        <div class="etapa-goal">Divulgar as fotos oficiais em colaboração com as casas.</div>
+      </button>
+
+      <button class="etapa-card reveal" data-etapa="5" style="--accent:var(--laranja); --accent-soft:var(--laranja-soft);">
+        <div class="etapa-index">Etapa 05</div>
+        <div class="etapa-name">Sustentação da campanha</div>
+        <div class="etapa-period">5 a 19 de outubro</div>
+        <div class="etapa-goal">Manter o festival presente e estimular a participação do público.</div>
+      </button>
+
+      <button class="etapa-card reveal" data-etapa="6" style="--accent:var(--vermelho); --accent-soft:var(--vermelho-soft);">
+        <div class="etapa-index">Etapa 06</div>
+        <div class="etapa-name">Reta final</div>
+        <div class="etapa-period">Semana de 26 de outubro</div>
+        <div class="etapa-goal">Reforçar os últimos dias e a proximidade do encerramento.</div>
+      </button>
+    </div>
+
+    <div class="filter-status" id="filterStatus">
+      <span id="filterLabel"></span>
+      <button id="clearFilter">Mostrar todas as etapas</button>
+    </div>
+  </section>
+
+  <section id="linha-do-tempo">
+    <div class="section-head reveal">
+      <p class="section-kicker">Grade semanal</p>
+      <h2 class="section-title">Linha do tempo da campanha</h2>
+      <p class="section-desc">Direcionamento macro de cada semana, do aquecimento institucional ao encerramento do festival.</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-spine" aria-hidden="true"></div>
+
+      <div class="week-row reveal" data-etapa="1">
+        <div class="week-node"><span class="dot" style="--accent:var(--laranja)"></span><span class="wk-label">SEM 01</span></div>
+        <div class="week-card" style="--accent:var(--laranja); --accent-soft:var(--laranja-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 17 de agosto</div>
+          <span class="wk-etapa-tag">Antecipação</span>
+          <p class="wk-direcionamento">Posts institucionais de antecipação do festival.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="2">
+        <div class="week-node"><span class="dot" style="--accent:var(--amarelo)"></span><span class="wk-label">SEM 02</span></div>
+        <div class="week-card" style="--accent:var(--amarelo); --accent-soft:var(--amarelo-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 24 de agosto</div>
+          <span class="wk-etapa-tag">Apresentação das categorias</span>
+          <p class="wk-direcionamento">Divulgação das categorias e das casas com os influenciadores embaixadores.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="2">
+        <div class="week-node"><span class="dot" style="--accent:var(--amarelo)"></span><span class="wk-label">SEM 03</span></div>
+        <div class="week-card" style="--accent:var(--amarelo); --accent-soft:var(--amarelo-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 31 de agosto</div>
+          <span class="wk-etapa-tag">Apresentação das casas e dos pratos</span>
+          <p class="wk-direcionamento">Divulgação das casas com seus pratos em Reels Collab.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="2">
+        <div class="week-node"><span class="dot" style="--accent:var(--amarelo)"></span><span class="wk-label">SEM 04</span></div>
+        <div class="week-card" style="--accent:var(--amarelo); --accent-soft:var(--amarelo-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 6 de setembro</div>
+          <span class="wk-etapa-tag">Apresentação das casas e dos pratos</span>
+          <p class="wk-direcionamento">Continuidade da divulgação das casas com seus pratos em Reels Collab.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="3">
+        <div class="week-node"><span class="dot" style="--accent:var(--vermelho)"></span><span class="wk-label">SEM 05</span></div>
+        <div class="week-card" style="--accent:var(--vermelho); --accent-soft:var(--vermelho-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 13 de setembro</div>
+          <span class="wk-etapa-tag">Contagem regressiva e abertura</span>
+          <p class="wk-direcionamento">Contagem regressiva para o JF Sabor e comunicação da abertura do festival.</p>
+          <div class="wk-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+            Início do JF Sabor: 18 de setembro
+          </div>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="4">
+        <div class="week-node"><span class="dot" style="--accent:var(--verde)"></span><span class="wk-label">SEM 06</span></div>
+        <div class="week-card" style="--accent:var(--verde); --accent-soft:var(--verde-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 20 de setembro</div>
+          <span class="wk-etapa-tag">Festival em andamento</span>
+          <p class="wk-direcionamento">Divulgação das fotos oficiais dos pratos em colaboração com as casas.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="4">
+        <div class="week-node"><span class="dot" style="--accent:var(--verde)"></span><span class="wk-label">SEM 07</span></div>
+        <div class="week-card" style="--accent:var(--verde); --accent-soft:var(--verde-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 28 de setembro</div>
+          <span class="wk-etapa-tag">Festival em andamento</span>
+          <p class="wk-direcionamento">Continuidade da divulgação das fotos oficiais dos pratos em colaboração com as casas.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="5">
+        <div class="week-node"><span class="dot" style="--accent:var(--laranja)"></span><span class="wk-label">SEM 08</span></div>
+        <div class="week-card" style="--accent:var(--laranja); --accent-soft:var(--laranja-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 5 de outubro</div>
+          <span class="wk-etapa-tag">Sustentação</span>
+          <p class="wk-direcionamento">Posts institucionais com chamadas estratégicas para o JF Sabor.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="5">
+        <div class="week-node"><span class="dot" style="--accent:var(--laranja)"></span><span class="wk-label">SEM 09</span></div>
+        <div class="week-card" style="--accent:var(--laranja); --accent-soft:var(--laranja-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 12 de outubro</div>
+          <span class="wk-etapa-tag">Sustentação</span>
+          <p class="wk-direcionamento">Publicações de chamadas do festival com influenciadores.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="5">
+        <div class="week-node"><span class="dot" style="--accent:var(--laranja)"></span><span class="wk-label">SEM 10</span></div>
+        <div class="week-card" style="--accent:var(--laranja); --accent-soft:var(--laranja-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 19 de outubro</div>
+          <span class="wk-etapa-tag">Sustentação</span>
+          <p class="wk-direcionamento">Conteúdos estratégicos sobre o festival acompanhados de chamadas para o público.</p>
+        </div>
+      </div>
+
+      <div class="week-row reveal" data-etapa="6">
+        <div class="week-node"><span class="dot" style="--accent:var(--vermelho)"></span><span class="wk-label">SEM 11</span></div>
+        <div class="week-card" style="--accent:var(--vermelho); --accent-soft:var(--vermelho-soft);">
+          <div class="accent-bar"></div>
+          <div class="wk-date">Semana de 26 de outubro</div>
+          <span class="wk-etapa-tag">Reta final</span>
+          <p class="wk-direcionamento">Publicações com chamadas finais, lembrando o público sobre o encerramento do festival.</p>
+          <div class="wk-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Encerramento do JF Sabor: 1º de novembro
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="reveal" style="height:1px;"></div>
+</div>
+
+<div class="continuous-section">
+  <div class="wrap">
+    <div class="continuous-intro reveal">
+      <p class="section-kicker">Todas as semanas</p>
+      <h2 class="section-title">Ações contínuas durante toda a campanha</h2>
+      <p class="section-desc">Além da grade principal, outras frentes de comunicação serão distribuídas estrategicamente ao longo de toda a campanha e do período do festival, sem cronograma semanal fixo.</p>
+    </div>
+
+    <div class="continuous-track reveal">
+      <div class="continuous-line" aria-hidden="true"></div>
+      <div class="continuous-cards">
+        <div class="continuous-card">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Apoiadores, patrocinadores e parceiros</h3>
+          <p>Publicações de campanhas, ativações e entregas relacionadas aos apoiadores, patrocinadores e parceiros serão realizadas durante toda a grade, de acordo com as necessidades e oportunidades de comunicação.</p>
+        </div>
+        <div class="continuous-card">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h3>Conteúdos criativos e estratégicos</h3>
+          <p>Conteúdos criativos, institucionais, interativos, estratégicos ou fora do escopo principal poderão ser inseridos para complementar o calendário, mesmo quando não estiverem previstos na grade semanal.</p>
+        </div>
+        <div class="continuous-card">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <h3>Colabs e oportunidades</h3>
+          <p>Colaborações estratégicas poderão ser realizadas durante toda a campanha e ao longo do festival, aproveitando oportunidades, acontecimentos e movimentações relevantes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="observacao">
+    <div class="observation reveal">
+      <div class="o-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4"/><path d="M12 8h.01"/><circle cx="12" cy="12" r="10"/></svg>
+      </div>
+      <div>
+        <p>Este cronograma representa o planejamento macro inicial da campanha. Alterações na grade poderão ser realizadas à medida que novas estratégias, oportunidades e necessidades de comunicação forem identificadas ao longo do trabalho.</p>
+        <p class="small">A grade principal orienta a campanha, mas não limita a criação de novas ações durante o festival.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>JF Sabor 2026 · Tema: Liberdade · Planejamento macro de comunicação</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i,8) * 40) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // etapa filter
+  var etapaCards = document.querySelectorAll('.etapa-card');
+  var weekRows = document.querySelectorAll('.week-row');
+  var filterStatus = document.getElementById('filterStatus');
+  var filterLabel = document.getElementById('filterLabel');
+  var clearBtn = document.getElementById('clearFilter');
+  var activeEtapa = null;
+
+  function applyFilter(etapa){
+    activeEtapa = etapa;
+    etapaCards.forEach(function(c){
+      c.classList.toggle('active', c.dataset.etapa === etapa);
+    });
+    weekRows.forEach(function(row){
+      var match = (row.dataset.etapa === etapa);
+      row.classList.toggle('hidden-by-filter', !match);
+    });
+    if(etapa){
+      var activeCard = document.querySelector('.etapa-card[data-etapa="' + etapa + '"] .etapa-name');
+      filterLabel.textContent = 'Destacando: ' + (activeCard ? activeCard.textContent : 'etapa selecionada');
+      filterStatus.classList.add('show');
+      var timelineSection = document.getElementById('linha-do-tempo');
+      timelineSection.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      filterStatus.classList.remove('show');
+    }
+  }
+
+  etapaCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var etapa = card.dataset.etapa;
+      if(activeEtapa === etapa){
+        applyFilter(null);
+      } else {
+        applyFilter(etapa);
+      }
+    });
+  });
+
+  clearBtn.addEventListener('click', function(){ applyFilter(null); });
+})();
+</script>
+
+</body>
+</html>
